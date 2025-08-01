@@ -1,0 +1,18 @@
+{% extends "base.html" %} {% block content %}
+<div class="card">
+  <h2>{{ repo.name }}</h2>
+  <p>{{ repo.description }}</p>
+  <p>⭐ {{ repo.stargazers_count }} stars</p>
+  <div class="buttons">
+    <form action="{{ url_for('swipe') }}" method="GET">
+      <button type="submit">❌ Skip</button>
+    </form>
+    <form action="{{ url_for('like_repo') }}" method="POST">
+      <input type="hidden" name="repo_id" value="{{ repo.id }}" />
+      <input type="hidden" name="repo_name" value="{{ repo.name }}" />
+      <input type="hidden" name="repo_url" value="{{ repo.html_url }}" />
+      <button type="submit">💖 Like</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
